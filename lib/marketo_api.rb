@@ -31,7 +31,7 @@ class MarketoApi
           "&client_id=#{SiteSetting.marketo_client_id}" +
           "&client_secret=#{SiteSetting.marketo_client_secret}",
       )
-    request = Net::HTTP::Get.new(uri)
+    request = FinalDestination::HTTP::Get.new(uri)
     request["Accept"] = "application/json"
     response = http(uri).request(request)
     json = JSON.parse(response.body)
@@ -74,7 +74,7 @@ class MarketoApi
         "#{SiteSetting.marketo_endpoint}/#{endpoint}?access_token=#{access_token}&#{query_string}",
       )
 
-    request = Net::HTTP::Get.new(uri)
+    request = FinalDestination::HTTP::Get.new(uri)
     request["Accept"] = "application/json"
     http(uri).request(request)
   end
@@ -84,14 +84,14 @@ class MarketoApi
 
     uri = URI.parse("#{SiteSetting.marketo_endpoint}/#{endpoint}?access_token=#{access_token}")
 
-    request = Net::HTTP::Post.new(uri)
+    request = FinalDestination::HTTP::Post.new(uri)
     request["Accept"] = request["Content-Type"] = "application/json"
     request.body = data.to_json
     http(uri).request(request)
   end
 
   def http(uri)
-    http = Net::HTTP.new(uri.host, uri.port)
+    http = FinalDestination::HTTP.new(uri.host, uri.port)
     http.use_ssl = true if uri.port == 443
     http
   end
